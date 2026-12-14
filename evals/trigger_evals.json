@@ -1,0 +1,27 @@
+{
+  "skill": "commit-message",
+  "note": "Most should_trigger=false queries are deliberate near misses: they mention git, diff or commit but do not ask for a commit message.",
+  "queries": [
+    {"id": "t01", "should_trigger": true,  "query": "Can you write a commit message for this diff?\n\n--- a/src/cart.py\n+++ b/src/cart.py\n@@ def total(items):\n-    return sum(i.price for i in items)\n+    return sum(i.price * i.qty for i in items)"},
+    {"id": "t02", "should_trigger": true,  "query": "We forgot to multiply by quantity in the cart total, I fixed it. I need a matching commit message."},
+    {"id": "t03", "should_trigger": true,  "query": "write a conventional commit for: removed the deprecated /v1/users endpoint, clients must use /v2/users now"},
+    {"id": "t04", "should_trigger": true,  "query": "My commit message ended up as 'fixed stuff', can you turn it into something decent? Change: I updated the install steps in the README and added the python 3.12 requirement."},
+    {"id": "t05", "should_trigger": true,  "query": "I'm about to commit my change but don't know what to write: I moved the logger into a single module, behavior is the same, only the imports changed."},
+    {"id": "t06", "should_trigger": true,  "query": "I'm going to squash the PR. Can you suggest one commit subject and body that summarizes the whole change? Changes: added retries to the payment service, raised the timeout from 5s to 10s, wrote tests."},
+    {"id": "t07", "should_trigger": true,  "query": "I added a lint step to the CI pipeline (.github/workflows/ci.yml). What should the commit message be?"},
+    {"id": "t08", "should_trigger": true,  "query": "Make this commit message follow the rules: 'Added new feature for exporting reports to CSV.'"},
+    {"id": "t09", "should_trigger": true,  "query": "What do I put after git commit -m? I fixed a timezone bug in parseDate, it returned local time instead of UTC."},
+    {"id": "t10", "should_trigger": true,  "query": "I made a breaking change: moved the 'db_url' field in the config file to 'database.url'. Can you write the commit message?"},
+
+    {"id": "n01", "should_trigger": false, "query": "How do I combine my last 3 commits into one? Should I use git rebase or reset --soft?"},
+    {"id": "n02", "should_trigger": false, "query": "Review this diff, do you see a bug?\n\n-    if user.age > 18:\n+    if user.age >= 18:"},
+    {"id": "n03", "should_trigger": false, "query": "Our team is choosing a commit message standard. Can you compare Conventional Commits and gitmoji with their pros and cons?"},
+    {"id": "n04", "should_trigger": false, "query": "Write a CHANGELOG.md section for release v2.3.0; features added since the last release: CSV export, dark theme, speed improvements."},
+    {"id": "n05", "should_trigger": false, "query": "Can you write a pull request description? I added retries to the payment service; also say what the reviewer should look at."},
+    {"id": "n06", "should_trigger": false, "query": "I accidentally committed and pushed my .env file. How do I remove it from history completely?"},
+    {"id": "n07", "should_trigger": false, "query": "I want to write a commit-msg git hook that checks the format of commit messages, can you give a bash example?"},
+    {"id": "n08", "should_trigger": false, "query": "How can I find the most changed modules in the last month from the commit messages in git log?"},
+    {"id": "n09", "should_trigger": false, "query": "Which git command shows the differences between two branches per file?"},
+    {"id": "n10", "should_trigger": false, "query": "Write a Python function that uses a regex to check whether a given text follows the Conventional Commits format."}
+  ]
+}

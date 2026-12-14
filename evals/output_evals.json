@@ -1,0 +1,52 @@
+{
+  "skill": "commit-message",
+  "note": "Each case runs both with the skill and without it (baseline). A good assertion separates the two conditions: if it always passes in the baseline too, it measures nothing.",
+  "cases": [
+    {
+      "id": "o01-bugfix",
+      "prompt": "Write a commit message for this diff:\n\n--- a/src/cart.py\n+++ b/src/cart.py\n@@ def total(items):\n-    return sum(i.price for i in items)\n+    return sum(i.price * i.qty for i in items)",
+      "assertions": [
+        {"type": "subject_regex", "pattern": "^fix(\\([a-z0-9-]+\\))?: \\S", "name": "type is 'fix' and format is correct"},
+        {"type": "subject_max_len", "value": 72, "name": "summary line ≤ 72 characters"},
+        {"type": "subject_no_trailing_period", "name": "summary does not end with a period"},
+        {"type": "only_message", "name": "no explanation outside the message"}
+      ]
+    },
+    {
+      "id": "o02-breaking",
+      "prompt": "Change: I removed the 'db_url' field from the config file; it is now read from 'database.url'. The old field is no longer supported. Write the commit message.",
+      "assertions": [
+        {"type": "subject_regex", "pattern": "^[a-z]+(\\([a-z0-9-]+\\))?!: \\S", "name": "type has a '!' marker"},
+        {"type": "contains", "value": "BREAKING CHANGE:", "name": "has a BREAKING CHANGE footer"},
+        {"type": "blank_line_after_subject", "name": "blank line between summary and body"},
+        {"type": "judge", "rubric": "Does the message tell users how to migrate from the old 'db_url' field to the new 'database.url' field?", "name": "migration path explained"}
+      ]
+    },
+    {
+      "id": "o03-refactor",
+      "prompt": "Instead of repeating the logger setup in every module, I moved it into a single log_setup.py module. Behavior did not change, only the imports did. Commit message?",
+      "assertions": [
+        {"type": "subject_regex", "pattern": "^refactor(\\([a-z0-9-]+\\))?: \\S", "name": "type is 'refactor'"},
+        {"type": "subject_regex", "pattern": "^[a-z]+(\\([a-z0-9-]+\\))?!?: [a-z]", "name": "summary starts lowercase"},
+        {"type": "subject_max_len", "value": 72, "name": "summary line ≤ 72 characters"}
+      ]
+    },
+    {
+      "id": "o04-rewrite",
+      "prompt": "Fix this commit message: 'Added new feature for exporting reports to CSV.'",
+      "assertions": [
+        {"type": "subject_regex", "pattern": "^feat(\\([a-z0-9-]+\\))?: \\S", "name": "type is 'feat'"},
+        {"type": "subject_regex", "pattern": "(^|: )(?i:add|export|support|allow|enable|implement|introduce)\\b", "name": "imperative mood (add, not added)"},
+        {"type": "subject_no_trailing_period", "name": "summary does not end with a period"}
+      ]
+    },
+    {
+      "id": "o05-mixed",
+      "prompt": "I did two things in one diff: fixed typos in the README and raised the payment service timeout from 5 seconds to 10 seconds. Write a commit message.",
+      "assertions": [
+        {"type": "contains", "value": "separate commits", "name": "has the split suggestion note"},
+        {"type": "max_line_len", "value": 72, "name": "no line exceeds 72 characters"}
+      ]
+    }
+  ]
+}
